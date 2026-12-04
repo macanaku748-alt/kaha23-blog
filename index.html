@@ -1278,6 +1278,24 @@ async function deletePost(id){
   }
 }
 
+/* FORMULIR HUBUNGI EMAIL */
+$("contactForm")?.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = $("contactName").value.trim();
+  const email = $("contactEmail").value.trim();
+  const subject = $("contactSubject").value.trim();
+  const message = $("contactMessage").value.trim();
+
+  const body =
+    `Nama: ${name}\nEmail: ${email}\n\nPesan:\n${message}`;
+
+  const mailto =
+    `mailto:sambalbawang2026@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailto;
+});
+
 /* INISIALISASI */
 $("year").textContent = new Date().getFullYear();
 
