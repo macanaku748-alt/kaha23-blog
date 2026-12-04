@@ -319,8 +319,29 @@ button{cursor:pointer}
 </div>
 
 <div class="field">
-<label for="coverImage">URL gambar sampul (opsional)</label>
-<input id="coverImage" type="url" maxlength="2000" placeholder="https://contoh.com/gambar.jpg">
+  <label for="coverFile">Foto sampul artikel</label>
+  <input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
+
+  <div class="upload-help">
+    Format JPG, PNG, atau WebP. Maksimal 4 MB.
+  </div>
+
+  <img
+    id="coverPreview"
+    class="upload-preview hidden"
+    alt="Pratinjau gambar"
+  >
+
+  <button
+    class="btn light"
+    type="button"
+    id="uploadButton"
+    onclick="uploadSelectedImage()"
+  >Upload gambar</button>
+
+  <div id="uploadMessage" aria-live="polite"></div>
+
+  <input id="coverImage" type="hidden" value="">
 </div>
 
 <div class="field">
