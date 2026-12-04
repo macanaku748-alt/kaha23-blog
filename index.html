@@ -867,7 +867,22 @@ async function openPost(slug){
   try{
     const data = await apiRequest("/api/posts/" + encodeURIComponent(slug));
     const p = data.post;
+// SEO OTOMATIS UNTUK ARTIKEL
+document.title = p.title + " | KAHA23";
 
+let seoDescription = document.querySelector(
+  'meta[name="description"]'
+);
+
+if (!seoDescription) {
+  seoDescription = document.createElement("meta");
+  seoDescription.name = "description";
+  document.head.appendChild(seoDescription);
+}
+
+seoDescription.content = (
+  p.excerpt || p.content || p.title
+).replace(/\s+/g, " ").trim().slice(0, 160);
     hideViews();
     $("articleView").classList.remove("hidden");
 
