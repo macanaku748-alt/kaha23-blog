@@ -387,6 +387,7 @@ let posts = [];
 let adminPosts = [];
 let activeCategory = "Semua";
 let currentToken = sessionStorage.getItem(TOKEN_KEY) || "";
+let selectedCoverFile = null;
 
 /* UTILITAS */
 const $ = id => document.getElementById(id);
@@ -572,7 +573,128 @@ async function openPost(slug){
     alert(error.message);
   }
 }
+/* UPLOAD GAMBAR */
+$("coverFile").addEventListener("change", event => {
+  selectedCoverFile = event.target.files[0] || null;
 
+  clearMessage("uploadMessage");
+
+  const preview = $("coverPreview");
+
+  if (!selectedCoverFile) {
+    preview.src = "";
+    preview.classList.add("hidden");
+    return;
+  }
+
+  const allowedTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowedTypes.includes(selectedCoverFile.type)) {
+    selectedCoverFile = null;
+    event.target.value = "";
+    preview.classList.add("hidden");
+
+    showMessage(
+      "uploadMessage",
+      "Pilih gambar JPG, PNG, atau WebP.",
+      "error"
+    );
+    return;
+  }
+
+  if (selectedCoverFile.size > 4 * 1024 * 1024) {
+    selectedCoverFile = null;
+    event.target.value = "";
+    preview.classList.add("hidden");
+
+    showMessage(
+      "uploadMessage",
+      "Ukuran gambar maksimal 4 MB.",
+      "error"
+    );
+    return;
+  }
+
+  preview.src = URL.createObjectURL(selectedCoverFile);
+  preview.classList.remove("hidden");
+});
+
+async function uploadSelectedImage() {
+  const file = selectedCoverFile;
+
+  if (!file) {
+    showMessage(
+      "uploadMessage",
+      "Pilih foto dari komputer terlebih dahulu.",
+      "error"
+    );
+    return;
+  }
+
+  const button = $("uploadButton");
+
+  button.disabled = true;
+  button.textContent = "Mengunggah...";
+
+  clearMessage("uploadMessage");
+
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const result = String(reader.result);
+        resolve(result.split(",")[1]);
+      };
+
+      reader.onerror = () => {
+        reject(new Error("Gambar gagal dibaca."));
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    const result = await apiRequest(
+      "/api/admin/upload-image",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          image: base64,
+          contentType: file.type
+        })
+      },
+      true
+    );
+
+    $("coverImage").value = result.url;
+
+    $("coverPreview").src = result.url;
+
+    showMessage(
+      "uploadMessage",
+      "Gambar berhasil diunggah! URL otomatis tersimpan.",
+      "success"
+    );
+
+    selectedCoverFile = null;
+    $("coverFile").value = "";
+
+  } catch (error) {
+    showMessage(
+      "uploadMessage",
+      error.message,
+      "error"
+    );
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Upload gambar";
+  }
+}
 /* LOGIN ADMIN */
 function showAdmin(){
   hideViews();
@@ -689,8 +811,19 @@ function renderAdmin(){
 
 function resetForm(){
   $("postForm").reset();
+
   $("postId").value = "";
   $("saveButton").textContent = "Simpan artikel";
+
+  selectedCoverFile = null;
+
+  $("coverFile").value = "";
+  $("coverImage").value = "";
+
+  $("coverPreview").src = "";
+  $("coverPreview").classList.add("hidden");
+
+  clearMessage("uploadMessage");
   clearMessage("adminMessage");
 }
 
@@ -704,6 +837,18 @@ function editPost(id){
   $("excerpt").value = p.excerpt || "";
   $("content").value = p.content || "";
   $("coverImage").value = p.cover_image || "";
+  selectedCoverFile = null;
+$("coverFile").value = "";
+
+if(p.cover_image){
+  $("coverPreview").src = p.cover_image;
+  $("coverPreview").classList.remove("hidden");
+}else{
+  $("coverPreview").src = "";
+  $("coverPreview").classList.add("hidden");
+}
+
+clearMessage("uploadMessage");
   $("published").checked = Number(p.published)===1;
 
   $("saveButton").textContent = "Perbarui artikel";
