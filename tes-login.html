@@ -1,1 +1,82 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KAHA23 - Tes Login Admin</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3eee5;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+main {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  width: min(360px, 85%);
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 7px;
+}
+input { border: 1px solid #ccc; }
+button {
+  background: #263c32;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+#hasil { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h2>KAHA23 Admin</h2>
+  <p>Tes koneksi login backend</p>
+  <form id="loginForm">
+    <input id="password" type="password"
+      placeholder="Password admin" required>
+    <button type="submit">Tes Login</button>
+  </form>
+  <p id="hasil" role="status"></p>
+</main>
+<script>
+const API = "https://kaha23-blog-api.abdulhakim0534.workers.dev";
+
+document.getElementById("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const hasil = document.getElementById("hasil");
+  const password = document.getElementById("password").value;
+
+  hasil.textContent = "Sedang menguji login...";
+
+  try {
+    const response = await fetch(API + "/api/admin/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password })
+    });
+
+    const data = await response.json();
+
+    hasil.textContent = data.success
+      ? "LOGIN BERHASIL! Backend menerima password."
+      : "LOGIN GAGAL: " + (data.error || "Periksa konfigurasi backend.");
+
+  } catch (error) {
+    hasil.textContent = "Gagal terhubung ke API. Periksa koneksi dan CORS.";
+  }
+});
+</script>
+</body>
+</html>
+
