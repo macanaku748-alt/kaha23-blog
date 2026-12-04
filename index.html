@@ -878,6 +878,12 @@ async function openPost(slug){
   try{
     const data = await apiRequest("/api/posts/" + encodeURIComponent(slug));
     const p = data.post;
+    // UBAH URL MENJADI URL ARTIKEL
+history.pushState(
+  { page: "article", slug: p.slug },
+  "",
+  "/artikel/" + encodeURIComponent(p.slug)
+);
 // SEO OTOMATIS UNTUK ARTIKEL
 document.title = p.title + " | KAHA23";
 
