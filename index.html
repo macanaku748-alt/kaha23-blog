@@ -676,17 +676,21 @@ function goHome(){
   $("homeView").classList.remove("hidden");
   renderPosts();
   closeMenu();
+
+  // KEMBALIKAN SEO BERANDA
+  document.title = "KAHA23 — Catatan & Cerita";
+
+  const seoDescription = document.querySelector(
+    'meta[name="description"]'
+  );
+
+  if (seoDescription) {
+    seoDescription.content =
+      "KAHA23 — ruang pribadi untuk berbagi cerita, gagasan, pengalaman, dan pembelajaran.";
+  }
+
   window.scrollTo(0,0);
 }
-
-function toggleMenu(){
-  $("navLinks").classList.toggle("open");
-}
-
-function closeMenu(){
-  $("navLinks").classList.remove("open");
-}
-
 /* ARTIKEL PUBLIK */
 async function loadPublicPosts(){
   $("posts").innerHTML = '<div class="empty">Memuat artikel dari database...</div>';
