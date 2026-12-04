@@ -425,6 +425,9 @@ const TOKEN_KEY = "kaha23_admin_session";
 let posts = [];
 let adminPosts = [];
 let activeCategory = "Semua";
+let currentPage = 1;
+const POSTS_PER_PAGE = 6;
+
 let currentToken = sessionStorage.getItem(TOKEN_KEY) || "";
 let selectedCoverFile = null;
 
