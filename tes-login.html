@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KAHA23 - Tes Login Admin</title>
+<title>KAHA23 - Tes Login</title>
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -56,7 +56,6 @@ document.getElementById("loginForm").addEventListener("submit", async e => {
 
   const hasil = document.getElementById("hasil");
   const password = document.getElementById("password").value;
-
   hasil.textContent = "Sedang menguji login...";
 
   try {
@@ -69,14 +68,12 @@ document.getElementById("loginForm").addEventListener("submit", async e => {
     const data = await response.json();
 
     hasil.textContent = data.success
-      ? "LOGIN BERHASIL! Backend menerima password."
-      : "LOGIN GAGAL: " + (data.error || "Periksa konfigurasi backend.");
-
+      ? "LOGIN BERHASIL!"
+      : "LOGIN GAGAL: " + (data.error || "Periksa password dan konfigurasi.");
   } catch (error) {
-    hasil.textContent = "Gagal terhubung ke API. Periksa koneksi dan CORS.";
+    hasil.textContent = "Gagal terhubung: " + error.message;
   }
 });
 </script>
 </body>
 </html>
-
