@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -6,51 +7,753 @@
 <meta name="description" content="KAHA23 — ruang pribadi untuk berbagi cerita, gagasan, pengalaman, dan pembelajaran.">
 <meta name="theme-color" content="#f6f4ef">
 <title>KAHA23 — Catatan & Cerita</title>
+
 <style>
-:root{--bg:#f6f4ef;--paper:#fffefa;--ink:#252821;--muted:#77796f;--line:#e7e4db;--accent:#a66d4d;--soft:#eee9df;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.top{position:sticky;top:0;z-index:10;background:#f6f4efed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 27px var(--serif);letter-spacing:2px}.brand span{color:var(--accent)}.links{display:flex;align-items:center;gap:26px;color:#55584f;font-size:13px}.links a:hover,.links button:hover{color:var(--accent)}.links button{border:0;background:none;color:inherit}.menu-toggle{display:none;border:1px solid var(--line);background:var(--paper);padding:8px 11px}.hero{padding:92px 0 76px;display:grid;grid-template-columns:1.18fr .82fr;gap:58px;align-items:center}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700}.hero h1{font:clamp(48px,7vw,82px)/1.02 var(--serif);letter-spacing:-2.8px;margin:18px 0 20px}.hero h1 em{font-weight:400;color:var(--accent)}.hero p{max-width:560px;color:var(--muted);font-size:17px}.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:white;padding:11px 18px;font-size:12px;letter-spacing:.4px}.btn:hover{background:var(--accent);border-color:var(--accent)}.btn.light{background:transparent;color:var(--ink);border-color:var(--line)}.btn.light:hover{border-color:var(--accent);color:var(--accent)}.hero-art{height:355px;position:relative;overflow:hidden;background:linear-gradient(145deg,#d9c9b8,#eee6da 55%,#b88d70);display:grid;place-items:center}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffffa8;border-radius:50%;width:290px;height:290px}.hero-art:after{width:215px;height:215px}.monogram{font:italic 100px var(--serif);color:white;z-index:1}.art-note{position:absolute;bottom:20px;right:22px;color:#fff;font:italic 14px var(--serif);letter-spacing:1px}.intro-line{border-top:1px solid var(--line);padding:20px 0 55px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}.section{padding:28px 0 82px}.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:28px;gap:20px}.section-head h2{font:36px var(--serif);margin:5px 0 0}.section-head p{margin:0;color:var(--muted);font-size:13px}.tools{display:flex;gap:9px;align-items:center}.search{width:220px;padding:10px 12px;border:1px solid var(--line);background:var(--paper);outline:none}.search:focus,.field input:focus,.field textarea:focus{border-color:var(--accent)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px}.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 13px;font-size:11px}.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.post{background:var(--paper);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}.post:hover{transform:translateY(-4px);box-shadow:0 12px 28px #29251a0d}.post-cover{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#d9c8b5,#eee7dc)}.post-cover span{font:italic 54px var(--serif);color:#fff}.post-cover small{position:absolute;bottom:13px;left:17px;color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase}.post-body{padding:21px 22px 23px}.meta{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}.post h3{font:25px/1.2 var(--serif);margin:10px 0}.post p{color:var(--muted);font-size:13px;margin:0 0 18px}.read{font-size:10px;letter-spacing:1.4px;font-weight:700;color:var(--accent)}.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);background:var(--paper);border:1px solid var(--line)}.about{background:#eeece5;padding:76px 0}.about-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}.about h2{font:clamp(36px,5vw,52px)/1.08 var(--serif);margin:0}.about-copy{max-width:650px}.about-copy p{color:#66695f}.about-mark{font:italic 18px var(--serif);color:var(--accent);margin-top:25px}.quote{padding:75px 0;text-align:center}.quote blockquote{font:italic clamp(24px,3.5vw,37px)/1.35 var(--serif);max-width:760px;margin:0 auto 15px}.quote small{color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:10px}.contact{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:55px 0}.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}.contact h2{font:34px var(--serif);margin:5px 0}.contact p{color:var(--muted);margin:0}.footer{padding:27px 0;color:var(--muted);font-size:11px}.footer .wrap{display:flex;justify-content:space-between;gap:12px}.hidden{display:none!important}.page{padding:48px 0 90px;min-height:70vh}.article{max-width:780px;margin:22px auto;background:var(--paper);padding:clamp(25px,6vw,70px);border:1px solid var(--line)}.article h1{font:clamp(38px,6vw,62px)/1.08 var(--serif);margin:12px 0}.article-lead{font-size:18px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:25px}.article-content{white-space:pre-wrap;font:18px/1.95 var(--serif);padding-top:12px}.back{border:1px solid var(--line);background:transparent;padding:9px 14px;font-size:12px}.admin{max-width:800px;margin:15px auto;background:var(--paper);padding:clamp(22px,5vw,38px);border:1px solid var(--line)}.admin h2{font:36px var(--serif);margin:5px 0 20px}.notice{padding:14px 16px;background:#f7f0e5;border-left:3px solid var(--accent);color:#70543d;font-size:12px;margin:18px 0}.field{display:grid;gap:6px;margin:14px 0}.field label{font-size:11px;color:var(--muted);letter-spacing:.5px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);background:#fffefa;outline:none}.field textarea{min-height:170px;resize:vertical}.admin-list{border-top:1px solid var(--line);margin-top:25px}.admin-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}.admin-row small{color:var(--muted)}.admin-actions{display:flex;gap:7px}.tiny{border:1px solid var(--line);background:transparent;padding:7px 10px;font-size:11px}.tiny:hover{border-color:var(--accent);color:var(--accent)}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.status{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.gallery-tile{height:190px;background:linear-gradient(145deg,#d7c5b1,#eee7dc);display:grid;place-items:center;color:#fff;font:italic 35px var(--serif)}@media(max-width:760px){.wrap{width:min(100% - 30px,600px)}.nav{height:66px}.menu-toggle{display:block}.links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}.links.open{display:flex}.hero{grid-template-columns:1fr;padding:58px 0 42px;gap:28px}.hero-art{height:240px}.hero h1{font-size:55px}.intro-line{flex-direction:column;gap:5px;padding-bottom:35px}.section-head{align-items:flex-start;flex-direction:column}.tools{width:100%}.search{width:100%}.posts{grid-template-columns:1fr}.post-cover{height:210px}.about{padding:55px 0}.about-inner{grid-template-columns:1fr;gap:20px}.quote{padding:55px 10px}.contact-inner{align-items:flex-start;flex-direction:column}.footer .wrap{flex-direction:column}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-tile{height:145px}.admin-top{align-items:flex-start;flex-direction:column}}
+:root{
+--bg:#f6f4ef;--paper:#fffefa;--ink:#252821;
+--muted:#77796f;--line:#e7e4db;--accent:#a66d4d;
+--soft:#eee9df;--serif:Georgia,'Times New Roman',serif;
+--sans:Arial,Helvetica,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 var(--sans)}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+.top{position:sticky;top:0;z-index:10;background:#f6f4efed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:700 27px var(--serif);letter-spacing:2px}
+.brand span{color:var(--accent)}
+.links{display:flex;align-items:center;gap:26px;color:#55584f;font-size:13px}
+.links a:hover,.links button:hover{color:var(--accent)}
+.links button{border:0;background:none;color:inherit}
+.menu-toggle{display:none;border:1px solid var(--line);background:var(--paper);padding:8px 11px}
+.hero{padding:92px 0 76px;display:grid;grid-template-columns:1.18fr .82fr;gap:58px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font:clamp(48px,7vw,82px)/1.02 var(--serif);letter-spacing:-2.8px;margin:18px 0 20px}
+.hero h1 em{font-weight:400;color:var(--accent)}
+.hero p{max-width:560px;color:var(--muted);font-size:17px}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:var(--ink);color:white;padding:11px 18px;font-size:12px;letter-spacing:.4px}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn.light{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.light:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.55;cursor:wait}
+.hero-art{height:355px;position:relative;overflow:hidden;background:linear-gradient(145deg,#d9c9b8,#eee6da 55%,#b88d70);display:grid;place-items:center}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffffa8;border-radius:50%;width:290px;height:290px}
+.hero-art:after{width:215px;height:215px}
+.monogram{font:italic 100px var(--serif);color:white;z-index:1}
+.art-note{position:absolute;bottom:20px;right:22px;color:#fff;font:italic 14px var(--serif);letter-spacing:1px}
+.intro-line{border-top:1px solid var(--line);padding:20px 0 55px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:12px}
+.section{padding:28px 0 82px}
+.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:28px;gap:20px}
+.section-head h2{font:36px var(--serif);margin:5px 0 0}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.tools{display:flex;gap:9px;align-items:center}
+.search{width:220px;padding:10px 12px;border:1px solid var(--line);background:var(--paper);outline:none}
+.search:focus,.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 25px}
+.filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 13px;font-size:11px}
+.filter.active,.filter:hover{background:var(--ink);border-color:var(--ink);color:white}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.post{background:var(--paper);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.post:hover{transform:translateY(-4px);box-shadow:0 12px 28px #29251a0d}
+.post-cover{height:190px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#d9c8b5,#eee7dc)}
+.post-cover img{width:100%;height:100%;object-fit:cover}
+.post-cover span{font:italic 54px var(--serif);color:#fff}
+.post-cover small{position:absolute;bottom:13px;left:17px;color:#fff;font-size:10px;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 4px #333}
+.post-body{padding:21px 22px 23px}
+.meta{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent)}
+.post h3{font:25px/1.2 var(--serif);margin:10px 0}
+.post p{color:var(--muted);font-size:13px;margin:0 0 18px}
+.read{font-size:10px;letter-spacing:1.4px;font-weight:700;color:var(--accent)}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);background:var(--paper);border:1px solid var(--line)}
+.about{background:#eeece5;padding:76px 0}
+.about-inner{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px}
+.about h2{font:clamp(36px,5vw,52px)/1.08 var(--serif);margin:0}
+.about-copy{max-width:650px}
+.about-copy p{color:#66695f}
+.about-mark{font:italic 18px var(--serif);color:var(--accent);margin-top:25px}
+.quote{padding:75px 0;text-align:center}
+.quote blockquote{font:italic clamp(24px,3.5vw,37px)/1.35 var(--serif);max-width:760px;margin:0 auto 15px}
+.quote small{color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-size:10px}
+.contact{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:55px 0}
+.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
+.contact h2{font:34px var(--serif);margin:5px 0}
+.contact p{color:var(--muted);margin:0}
+.footer{padding:27px 0;color:var(--muted);font-size:11px}
+.footer .wrap{display:flex;justify-content:space-between;gap:12px}
+.hidden{display:none!important}
+.page{padding:48px 0 90px;min-height:70vh}
+.article{max-width:780px;margin:22px auto;background:var(--paper);padding:clamp(25px,6vw,70px);border:1px solid var(--line)}
+.article h1{font:clamp(38px,6vw,62px)/1.08 var(--serif);margin:12px 0}
+.article-lead{font-size:18px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:25px}
+.article-content{white-space:pre-wrap;font:18px/1.95 var(--serif);padding-top:12px}
+.article-image{width:100%;max-height:430px;object-fit:cover;margin:20px 0}
+.back{border:1px solid var(--line);background:transparent;padding:9px 14px;font-size:12px}
+.admin{max-width:800px;margin:15px auto;background:var(--paper);padding:clamp(22px,5vw,38px);border:1px solid var(--line)}
+.admin h2{font:36px var(--serif);margin:5px 0 20px}
+.notice{padding:14px 16px;background:#f7f0e5;border-left:3px solid var(--accent);color:#70543d;font-size:12px;margin:18px 0}
+.field{display:grid;gap:6px;margin:14px 0}
+.field label{font-size:11px;color:var(--muted);letter-spacing:.5px}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);background:#fffefa;outline:none}
+.field textarea{min-height:170px;resize:vertical}
+.admin-list{border-top:1px solid var(--line);margin-top:25px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:12px}
+.admin-row small{color:var(--muted)}
+.admin-actions{display:flex;gap:7px;flex-wrap:wrap}
+.tiny{border:1px solid var(--line);background:transparent;padding:7px 10px;font-size:11px}
+.tiny:hover{border-color:var(--accent);color:var(--accent)}
+.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.status{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery-tile{height:190px;background:linear-gradient(145deg,#d7c5b1,#eee7dc);display:grid;place-items:center;color:#fff;font:italic 35px var(--serif)}
+.login-box{max-width:430px;margin:35px auto;background:var(--paper);border:1px solid var(--line);padding:30px}
+.login-box h2{font:34px var(--serif);margin:8px 0}
+.message{padding:12px;margin:15px 0;font-size:12px;background:#f7f0e5;color:#70543d;overflow-wrap:anywhere}
+.message.error{background:#f9e9e6;color:#963e30}
+.message.success{background:#eaf2e8;color:#345b36}
+.publish-check{display:flex;align-items:center;gap:10px;font-size:13px;margin:18px 0}
+.publish-check input{width:17px;height:17px;accent-color:var(--accent)}
+.admin-divider{border:0;border-top:1px solid var(--line);margin:25px 0}
+@media(max-width:760px){
+.wrap{width:min(100% - 30px,600px)}
+.nav{height:66px}
+.menu-toggle{display:block}
+.links{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 22px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:15px}
+.links.open{display:flex}
+.hero{grid-template-columns:1fr;padding:58px 0 42px;gap:28px}
+.hero-art{height:240px}
+.hero h1{font-size:55px}
+.intro-line{flex-direction:column;gap:5px;padding-bottom:35px}
+.section-head{align-items:flex-start;flex-direction:column}
+.tools{width:100%}
+.search{width:100%}
+.posts{grid-template-columns:1fr}
+.post-cover{height:210px}
+.about{padding:55px 0}
+.about-inner{grid-template-columns:1fr;gap:20px}
+.quote{padding:55px 10px}
+.contact-inner{align-items:flex-start;flex-direction:column}
+.footer .wrap{flex-direction:column}
+.gallery-grid{grid-template-columns:1fr 1fr}
+.gallery-tile{height:145px}
+.admin-top{align-items:flex-start;flex-direction:column}
+.admin-row{align-items:flex-start;flex-direction:column}
+}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#" onclick="goHome();return false">KAHA<span>23</span></a><button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button><nav class="links" id="navLinks"><a href="#" onclick="goHome();return false">Beranda</a><a href="#artikel" onclick="goHome()">Artikel</a><a href="#tentang" onclick="goHome()">Tentang</a><a href="#galeri" onclick="goHome()">Galeri</a><a href="#kontak" onclick="goHome()">Kontak</a><button onclick="showAdmin()">Kelola tulisan</button></nav></div></header>
+
+<header class="top">
+<div class="wrap nav">
+<a class="brand" href="#" onclick="goHome();return false">KAHA<span>23</span></a>
+<button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
+<nav class="links" id="navLinks">
+<a href="#" onclick="goHome();return false">Beranda</a>
+<a href="#artikel" onclick="goHome()">Artikel</a>
+<a href="#tentang" onclick="goHome()">Tentang</a>
+<a href="#galeri" onclick="goHome()">Galeri</a>
+<a href="#kontak" onclick="goHome()">Kontak</a>
+<button onclick="showAdmin()">Kelola tulisan</button>
+</nav>
+</div>
+</header>
+
 <main id="homeView">
-<section class="wrap hero"><div><div class="eyebrow">Personal journal · Since 2026</div><h1>Ruang untuk<br><em>bercerita.</em></h1><p>Selamat datang di KAHA23. Sebuah ruang sederhana untuk menyimpan pemikiran, membagikan pengalaman, dan merangkai hal-hal kecil menjadi cerita yang bermakna.</p><div class="hero-actions"><a class="btn" href="#artikel">Jelajahi tulisan</a><a class="btn light" href="#tentang">Kenali KAHA23</a></div></div><div class="hero-art"><div class="monogram">K.</div><div class="art-note">ideas · stories · growth</div></div></section>
-<div class="wrap intro-line"><span>CATATAN PRIBADI & RUANG BERBAGI</span><span>Terima kasih sudah berkunjung.</span></div>
-<section class="wrap section" id="artikel"><div class="section-head"><div><div class="eyebrow">Dari meja penulis</div><h2>Catatan & cerita</h2><p>Gagasan, pengalaman, dan hal-hal yang layak dikenang.</p></div><div class="tools"><input class="search" id="search" placeholder="Cari tulisan..." oninput="renderPosts()" aria-label="Cari artikel"></div></div><div class="filters" id="filters"></div><div class="posts" id="posts"></div></section>
-<section class="about" id="tentang"><div class="wrap about-inner"><div><div class="eyebrow">Sedikit tentang ruang ini</div><h2>Kenali<br>KAHA23.</h2></div><div class="about-copy"><p>KAHA23 adalah blog pribadi untuk berbagi cerita, ide, pembelajaran, dan dokumentasi perjalanan. Di sini, setiap tulisan menjadi bagian dari proses bertumbuh dan melihat dunia dari sudut pandang yang berbeda.</p><p>Blog ini akan terus berkembang seiring pengalaman dan hal-hal baru yang ingin dibagikan. Semoga apa yang tertulis di sini dapat memberi manfaat bagi siapa pun yang membacanya.</p><div class="about-mark">— Salam hangat, KAHA23</div></div></div></section>
-<section class="wrap quote"><blockquote>“Setiap perjalanan punya cerita. Setiap cerita punya sesuatu untuk dipelajari.”</blockquote><small>Catatan KAHA23</small></section>
-<section class="wrap section" id="galeri"><div class="section-head"><div><div class="eyebrow">Potongan perjalanan</div><h2>Galeri</h2><p>Ruang untuk dokumentasi visual dan momen pilihan.</p></div></div><div class="gallery-grid"><div class="gallery-tile">01</div><div class="gallery-tile">02</div><div class="gallery-tile">03</div></div></section>
-<section class="contact" id="kontak"><div class="wrap contact-inner"><div><div class="eyebrow">Mari terhubung</div><h2>Punya cerita untuk dibagikan?</h2><p>Terima kasih telah membaca. Silakan hubungi pemilik blog melalui email.</p></div><a class="btn" href="mailto:halo@kaha23.my.id">Hubungi saya ↗</a></div></section>
+<section class="wrap hero">
+<div>
+<div class="eyebrow">Personal journal · Since 2026</div>
+<h1>Ruang untuk<br><em>bercerita.</em></h1>
+<p>Selamat datang di KAHA23. Sebuah ruang sederhana untuk menyimpan pemikiran, membagikan pengalaman, dan merangkai hal-hal kecil menjadi cerita yang bermakna.</p>
+<div class="hero-actions">
+<a class="btn" href="#artikel">Jelajahi tulisan</a>
+<a class="btn light" href="#tentang">Kenali KAHA23</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="monogram">K.</div>
+<div class="art-note">ideas · stories · growth</div>
+</div>
+</section>
+
+<div class="wrap intro-line">
+<span>CATATAN PRIBADI & RUANG BERBAGI</span>
+<span>Terima kasih sudah berkunjung.</span>
+</div>
+
+<section class="wrap section" id="artikel">
+<div class="section-head">
+<div>
+<div class="eyebrow">Dari meja penulis</div>
+<h2>Catatan & cerita</h2>
+<p>Gagasan, pengalaman, dan hal-hal yang layak dikenang.</p>
+</div>
+<div class="tools">
+<input class="search" id="search" placeholder="Cari tulisan..." oninput="renderPosts()" aria-label="Cari artikel">
+</div>
+</div>
+<div class="filters" id="filters"></div>
+<div class="posts" id="posts"><div class="empty">Memuat artikel...</div></div>
+</section>
+
+<section class="about" id="tentang">
+<div class="wrap about-inner">
+<div>
+<div class="eyebrow">Sedikit tentang ruang ini</div>
+<h2>Kenali<br>KAHA23.</h2>
+</div>
+<div class="about-copy">
+<p>KAHA23 adalah blog pribadi untuk berbagi cerita, ide, pembelajaran, dan dokumentasi perjalanan. Di sini, setiap tulisan menjadi bagian dari proses bertumbuh dan melihat dunia dari sudut pandang yang berbeda.</p>
+<p>Blog ini akan terus berkembang seiring pengalaman dan hal-hal baru yang ingin dibagikan. Semoga apa yang tertulis di sini dapat memberi manfaat bagi siapa pun yang membacanya.</p>
+<div class="about-mark">— Salam hangat, KAHA23</div>
+</div>
+</div>
+</section>
+
+<section class="wrap quote">
+<blockquote>“Setiap perjalanan punya cerita. Setiap cerita punya sesuatu untuk dipelajari.”</blockquote>
+<small>Catatan KAHA23</small>
+</section>
+
+<section class="wrap section" id="galeri">
+<div class="section-head">
+<div>
+<div class="eyebrow">Potongan perjalanan</div>
+<h2>Galeri</h2>
+<p>Ruang untuk dokumentasi visual dan momen pilihan.</p>
+</div>
+</div>
+<div class="gallery-grid">
+<div class="gallery-tile">01</div>
+<div class="gallery-tile">02</div>
+<div class="gallery-tile">03</div>
+</div>
+</section>
+
+<section class="contact" id="kontak">
+<div class="wrap contact-inner">
+<div>
+<div class="eyebrow">Mari terhubung</div>
+<h2>Punya cerita untuk dibagikan?</h2>
+<p>Terima kasih telah membaca. Silakan hubungi pemilik blog melalui email.</p>
+</div>
+<a class="btn" href="mailto:halo@kaha23.my.id">Hubungi saya ↗</a>
+</div>
+</section>
 </main>
-<section id="articleView" class="page hidden"><div class="wrap"><button class="back" onclick="goHome()">← Kembali ke beranda</button><article class="article" id="articleContent"></article></div></section>
-<section id="adminView" class="page hidden"><div class="wrap"><div class="admin"><div class="admin-top"><div><div class="eyebrow">Content workspace</div><h2>Kelola tulisan</h2></div><span class="status">Mode pratinjau lokal</span></div><div class="notice"><b>Catatan penting:</b> editor ini masih menyimpan artikel di browser yang sedang digunakan (localStorage). Perubahan tidak otomatis tampil untuk pengunjung lain. Ini belum memiliki login aman atau database bersama. Jangan gunakan sebagai dashboard publik. Tahap backend akan menambahkan autentikasi dan penyimpanan online.</div><form id="postForm"><input type="hidden" id="postId"><div class="field"><label for="title">Judul artikel</label><input id="title" required maxlength="120" placeholder="Tulis judul artikel"></div><div class="field"><label for="category">Kategori</label><input id="category" placeholder="Catatan, Teknologi, Pendidikan..." required></div><div class="field"><label for="excerpt">Ringkasan</label><input id="excerpt" maxlength="220" required placeholder="Ringkasan singkat artikel"></div><div class="field"><label for="content">Isi artikel</label><textarea id="content" required placeholder="Mulai menulis cerita di sini..."></textarea></div><button class="btn" type="submit">Simpan artikel</button> <button class="btn light" type="button" onclick="resetForm()">Bersihkan</button></form><div class="admin-list" id="adminList"></div><p><button class="btn light" onclick="goHome()">Lihat website</button></p></div></div></section>
-<footer class="footer"><div class="wrap"><span>© <span id="year"></span> KAHA23. Semua hak dilindungi.</span><span>Dibuat dengan cerita dan rasa ingin tahu.</span></div></footer>
+
+<section id="articleView" class="page hidden">
+<div class="wrap">
+<button class="back" onclick="goHome()">← Kembali ke beranda</button>
+<article class="article" id="articleContent"></article>
+</div>
+</section>
+
+<section id="adminView" class="page hidden">
+<div class="wrap">
+
+<div class="login-box" id="loginBox">
+<div class="eyebrow">KAHA23 Content Workspace</div>
+<h2>Login Admin</h2>
+<p style="color:var(--muted);font-size:13px">Masuk untuk mengelola artikel KAHA23.</p>
+<form id="loginForm">
+<div class="field">
+<label for="adminPassword">Password admin</label>
+<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Masukkan password admin">
+</div>
+<button class="btn" id="loginButton" type="submit">Masuk ke dashboard</button>
+</form>
+<div id="loginMessage" aria-live="polite"></div>
+<p><button class="back" onclick="goHome()">← Kembali ke website</button></p>
+</div>
+
+<div class="admin hidden" id="adminPanel">
+<div class="admin-top">
+<div>
+<div class="eyebrow">Content workspace</div>
+<h2>Kelola tulisan</h2>
+</div>
+<div>
+<span class="status">Terhubung ke database D1</span>
+<button class="tiny" onclick="logout()">Keluar</button>
+</div>
+</div>
+
+<div class="notice">
+<b>Dashboard KAHA23:</b> Artikel yang disimpan sebagai draft hanya terlihat oleh admin. Artikel yang diterbitkan akan tampil di website untuk semua pengunjung.
+</div>
+
+<form id="postForm">
+<input type="hidden" id="postId">
+
+<div class="field">
+<label for="title">Judul artikel</label>
+<input id="title" required maxlength="120" placeholder="Tulis judul artikel">
+</div>
+
+<div class="field">
+<label for="category">Kategori</label>
+<input id="category" maxlength="80" placeholder="Catatan, Teknologi, Pendidikan..." required>
+</div>
+
+<div class="field">
+<label for="excerpt">Ringkasan</label>
+<input id="excerpt" maxlength="220" placeholder="Ringkasan singkat artikel" required>
+</div>
+
+<div class="field">
+<label for="coverImage">URL gambar sampul (opsional)</label>
+<input id="coverImage" type="url" maxlength="2000" placeholder="https://contoh.com/gambar.jpg">
+</div>
+
+<div class="field">
+<label for="content">Isi artikel</label>
+<textarea id="content" required maxlength="100000" placeholder="Mulai menulis cerita di sini..."></textarea>
+</div>
+
+<label class="publish-check">
+<input type="checkbox" id="published">
+Terbitkan artikel agar terlihat oleh pengunjung
+</label>
+
+<button class="btn" id="saveButton" type="submit">Simpan artikel</button>
+<button class="btn light" type="button" onclick="resetForm()">Bersihkan</button>
+</form>
+
+<hr class="admin-divider">
+<h3 style="font:25px var(--serif)">Daftar artikel</h3>
+<div id="adminMessage" aria-live="polite"></div>
+<div class="admin-list" id="adminList">Memuat artikel...</div>
+
+<p><button class="btn light" onclick="goHome()">Lihat website</button></p>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="wrap">
+<span>© <span id="year"></span> KAHA23. Semua hak dilindungi.</span>
+<span>Dibuat dengan cerita dan rasa ingin tahu.</span>
+</div>
+</footer>
+
 <script>
-const seed=[
-{id:"welcome",title:"Selamat Datang di KAHA23",category:"Pengumuman",excerpt:"Sebuah ruang baru untuk menyimpan cerita, gagasan, dan perjalanan.",content:"Halo, selamat datang di KAHA23.\\n\\nBlog ini menjadi ruang untuk berbagi cerita, pengalaman, dan hal-hal menarik yang ditemui dalam perjalanan sehari-hari.\\n\\nSemoga setiap tulisan di sini membawa manfaat dan inspirasi. Terima kasih sudah berkunjung.",date:"2026-12-04"},
-{id:"why-write",title:"Mengapa Menulis Itu Penting?",category:"Refleksi",excerpt:"Menulis membantu kita merapikan pikiran dan mengabadikan pelajaran dari pengalaman.",content:"Menulis bukan hanya tentang merangkai kata. Menulis juga menjadi cara untuk memahami apa yang kita pikirkan, mengingat pengalaman, dan membagikan pelajaran kepada orang lain.\\n\\nMelalui blog ini, KAHA23 ingin terus belajar dan berbagi. Semoga kebiasaan kecil ini tumbuh menjadi sesuatu yang bermanfaat.",date:"2026-12-04"},
-{id:"digital-space",title:"Membangun Ruang Digital Pribadi",category:"Teknologi",excerpt:"Website pribadi memberi kita ruang untuk menyimpan karya dan mengatur identitas digital sendiri.",content:"Memiliki website pribadi adalah salah satu cara untuk membangun ruang digital yang kita kelola sendiri. Kita dapat menampilkan tulisan, karya, pengalaman, dan informasi yang ingin dibagikan.\\n\\nKAHA23 dibangun sebagai langkah awal menuju ruang digital yang terus berkembang.",date:"2026-12-04"}
-];
-const KEY="kaha23_posts_v2";let posts=loadPosts(),activeCategory="Semua";
-function loadPosts(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)&&x.length?x:seed}catch(e){return seed}}
-function savePosts(){try{localStorage.setItem(KEY,JSON.stringify(posts))}catch(e){alert("Penyimpanan browser penuh atau tidak tersedia.")}}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function formatDate(d){try{return new Date(d+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
-function renderFilters(){const cats=["Semua",...new Set(posts.map(p=>p.category).filter(Boolean))];if(!cats.includes(activeCategory))activeCategory="Semua";document.getElementById("filters").innerHTML=cats.map(c=>'<button class="filter '+(c===activeCategory?'active':'')+'" onclick="setCategory(\''+esc(c)+'\')">'+esc(c)+'</button>').join("")}
-function setCategory(c){activeCategory=c;renderPosts()}
-function renderPosts(){renderFilters();const q=(document.getElementById("search")?.value||"").toLowerCase();const list=posts.filter(p=>(activeCategory==="Semua"||p.category===activeCategory)&&(p.title+" "+p.category+" "+p.excerpt).toLowerCase().includes(q));document.getElementById("posts").innerHTML=list.length?list.map((p,i)=>'<article class="post"><div class="post-cover"><span>K.</span><small>KAHA23 JOURNAL</small></div><div class="post-body"><div class="meta">'+esc(p.category)+' · '+esc(formatDate(p.date))+'</div><h3>'+esc(p.title)+'</h3><p>'+esc(p.excerpt)+'</p><a class="read" href="#" onclick="openPost(\''+esc(p.id)+'\');return false">BACA SELENGKAPNYA →</a></div></article>').join(""):'<div class="empty">Belum ada tulisan yang cocok dengan pencarianmu.</div>'}
-function openPost(id){const p=posts.find(x=>x.id===id);if(!p)return;hideViews();document.getElementById("articleView").classList.remove("hidden");document.getElementById("articleContent").innerHTML='<div class="meta">'+esc(p.category)+' · '+esc(formatDate(p.date))+'</div><h1>'+esc(p.title)+'</h1><p class="article-lead">'+esc(p.excerpt)+'</p><div class="article-content">'+esc(p.content)+'</div>';window.scrollTo(0,0)}
-function hideViews(){["homeView","articleView","adminView"].forEach(id=>document.getElementById(id).classList.add("hidden"))}
-function goHome(){hideViews();document.getElementById("homeView").classList.remove("hidden");renderPosts();closeMenu()}
-function showAdmin(){hideViews();document.getElementById("adminView").classList.remove("hidden");renderAdmin();window.scrollTo(0,0);closeMenu()}
-function toggleMenu(){document.getElementById("navLinks").classList.toggle("open")}
-function closeMenu(){document.getElementById("navLinks").classList.remove("open")}
-function resetForm(){document.getElementById("postForm").reset();document.getElementById("postId").value=""}
-document.getElementById("postForm").addEventListener("submit",e=>{e.preventDefault();const id=document.getElementById("postId").value||("p-"+Date.now());const old=posts.find(p=>p.id===id);const p={id,title:document.getElementById("title").value.trim(),category:document.getElementById("category").value.trim(),excerpt:document.getElementById("excerpt").value.trim(),content:document.getElementById("content").value.trim(),date:old?.date||new Date().toISOString().slice(0,10)};if(old)posts=posts.map(x=>x.id===id?p:x);else posts.unshift(p);savePosts();resetForm();renderAdmin();renderPosts();alert("Artikel tersimpan di browser ini. Untuk menerbitkannya secara online, backend perlu diaktifkan. ")});
-function renderAdmin(){document.getElementById("adminList").innerHTML=posts.map(p=>'<div class="admin-row"><span><b>'+esc(p.title)+'</b><br><small>'+esc(p.category)+' · '+esc(formatDate(p.date))+'</small></span><span class="admin-actions"><button class="tiny" onclick="editPost(\''+esc(p.id)+'\')">Edit</button><button class="tiny" onclick="deletePost(\''+esc(p.id)+'\')">Hapus</button></span></div>').join("")}
-function editPost(id){const p=posts.find(x=>x.id===id);if(!p)return;document.getElementById("postId").value=p.id;document.getElementById("title").value=p.title;document.getElementById("category").value=p.category;document.getElementById("excerpt").value=p.excerpt;document.getElementById("content").value=p.content;window.scrollTo(0,0)}
-function deletePost(id){if(!confirm("Hapus artikel ini dari browser?"))return;posts=posts.filter(p=>p.id!==id);savePosts();renderAdmin();renderPosts()}
-document.getElementById("year").textContent=new Date().getFullYear();renderPosts();
+"use strict";
+
+/* KONFIGURASI API */
+const API = "https://kaha23-blog-api.abdulhakim0534.workers.dev";
+const TOKEN_KEY = "kaha23_admin_session";
+
+/* STATE */
+let posts = [];
+let adminPosts = [];
+let activeCategory = "Semua";
+let currentToken = sessionStorage.getItem(TOKEN_KEY) || "";
+
+/* UTILITAS */
+const $ = id => document.getElementById(id);
+
+function esc(value){
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function formatDate(value){
+  if(!value) return "";
+  const date = new Date(String(value).replace(" ", "T"));
+  if(Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleDateString("id-ID",{
+    day:"numeric",month:"long",year:"numeric"
+  });
+}
+
+function showMessage(id,message,type=""){
+  const el = $(id);
+  if(!el) return;
+  el.className = "message " + type;
+  el.textContent = message;
+}
+
+function clearMessage(id){
+  const el = $(id);
+  if(el){
+    el.textContent = "";
+    el.className = "";
+  }
+}
+
+async function apiRequest(path,options={},withAuth=false){
+  const headers = {
+    ...(options.headers || {})
+  };
+
+  if(options.body && !headers["Content-Type"]){
+    headers["Content-Type"] = "application/json";
+  }
+
+  if(withAuth){
+    if(!currentToken) throw new Error("Sesi login tidak ditemukan.");
+    headers.Authorization = "Bearer " + currentToken;
+  }
+
+  let response;
+
+  try{
+    response = await fetch(API + path,{
+      ...options,
+      headers,
+      cache:"no-store"
+    });
+  }catch(error){
+    throw new Error("Tidak dapat terhubung ke server API. Periksa koneksi dan konfigurasi CORS.");
+  }
+
+  let data;
+
+  try{
+    data = await response.json();
+  }catch{
+    throw new Error("Server memberikan respons yang tidak dapat dibaca.");
+  }
+
+  if(!response.ok || data.success === false){
+    if(response.status === 401 && withAuth){
+      currentToken = "";
+      sessionStorage.removeItem(TOKEN_KEY);
+    }
+    throw new Error(data.error || "Permintaan gagal. Kode: " + response.status);
+  }
+
+  return data;
+}
+
+/* NAVIGASI */
+function hideViews(){
+  ["homeView","articleView","adminView"].forEach(id=>{
+    $(id).classList.add("hidden");
+  });
+}
+
+function goHome(){
+  hideViews();
+  $("homeView").classList.remove("hidden");
+  renderPosts();
+  closeMenu();
+  window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+  $("navLinks").classList.toggle("open");
+}
+
+function closeMenu(){
+  $("navLinks").classList.remove("open");
+}
+
+/* ARTIKEL PUBLIK */
+async function loadPublicPosts(){
+  $("posts").innerHTML = '<div class="empty">Memuat artikel dari database...</div>';
+
+  try{
+    const data = await apiRequest("/api/posts");
+    posts = Array.isArray(data.posts) ? data.posts : [];
+    renderPosts();
+  }catch(error){
+    $("posts").innerHTML = '<div class="empty">'+esc(error.message)+'</div>';
+  }
+}
+
+function renderFilters(){
+  const cats = ["Semua",...new Set(posts.map(p=>p.category).filter(Boolean))];
+
+  if(!cats.includes(activeCategory)) activeCategory = "Semua";
+
+  $("filters").innerHTML = cats.map(c=>
+    '<button class="filter '+(c===activeCategory?'active':'')+'" onclick="setCategory(decodeURIComponent(\''+
+    encodeURIComponent(c)+'\'))">'+esc(c)+'</button>'
+  ).join("");
+}
+
+function setCategory(category){
+  activeCategory = category;
+  renderPosts();
+}
+
+function renderPosts(){
+  renderFilters();
+
+  const q = ($("search")?.value || "").toLowerCase();
+
+  const list = posts.filter(p=>
+    (activeCategory==="Semua" || p.category===activeCategory) &&
+    (String(p.title)+" "+String(p.category)+" "+String(p.excerpt))
+      .toLowerCase().includes(q)
+  );
+
+  $("posts").innerHTML = list.length
+    ? list.map(p=>`
+      <article class="post">
+        <div class="post-cover">
+          ${p.cover_image
+            ? '<img src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'" loading="lazy" onerror="this.remove()">'
+            : '<span>K.</span>'}
+          <small>KAHA23 JOURNAL</small>
+        </div>
+        <div class="post-body">
+          <div class="meta">${esc(p.category)} · ${esc(formatDate(p.created_at))}</div>
+          <h3>${esc(p.title)}</h3>
+          <p>${esc(p.excerpt)}</p>
+          <a class="read" href="#" onclick="openPost('${esc(p.slug)}');return false">BACA SELENGKAPNYA →</a>
+        </div>
+      </article>
+    `).join("")
+    : '<div class="empty">Belum ada artikel yang cocok. Silakan kembali lagi nanti.</div>';
+}
+
+async function openPost(slug){
+  try{
+    const data = await apiRequest("/api/posts/" + encodeURIComponent(slug));
+    const p = data.post;
+
+    hideViews();
+    $("articleView").classList.remove("hidden");
+
+    $("articleContent").innerHTML = `
+      <div class="meta">${esc(p.category)} · ${esc(formatDate(p.created_at))}</div>
+      <h1>${esc(p.title)}</h1>
+      <p class="article-lead">${esc(p.excerpt)}</p>
+      ${p.cover_image
+        ? '<img class="article-image" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'">'
+        : ''}
+      <div class="article-content">${esc(p.content)}</div>
+    `;
+
+    window.scrollTo(0,0);
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+/* LOGIN ADMIN */
+function showAdmin(){
+  hideViews();
+  $("adminView").classList.remove("hidden");
+  closeMenu();
+  window.scrollTo(0,0);
+
+  if(currentToken){
+    openAdminDashboard();
+  }else{
+    $("loginBox").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+  }
+}
+
+$("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const button = $("loginButton");
+  const password = $("adminPassword").value;
+
+  button.disabled = true;
+  button.textContent = "Memeriksa...";
+  clearMessage("loginMessage");
+
+  try{
+    const data = await apiRequest("/api/admin/login",{
+      method:"POST",
+      body:JSON.stringify({password})
+    });
+
+    if(!data.token) throw new Error("Server tidak memberikan token login.");
+
+    currentToken = data.token;
+    sessionStorage.setItem(TOKEN_KEY,currentToken);
+
+    $("adminPassword").value = "";
+    $("loginBox").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+
+    await loadAdminPosts();
+
+  }catch(error){
+    showMessage("loginMessage",error.message,"error");
+  }finally{
+    button.disabled = false;
+    button.textContent = "Masuk ke dashboard";
+  }
+});
+
+async function openAdminDashboard(){
+  $("loginBox").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+
+  try{
+    await loadAdminPosts();
+  }catch(error){
+    if(!currentToken){
+      $("adminPanel").classList.add("hidden");
+      $("loginBox").classList.remove("hidden");
+      showMessage("loginMessage","Sesi berakhir. Silakan login kembali.","error");
+    }else{
+      showMessage("adminMessage",error.message,"error");
+    }
+  }
+}
+
+function logout(){
+  currentToken = "";
+  sessionStorage.removeItem(TOKEN_KEY);
+  adminPosts = [];
+  resetForm();
+
+  $("adminPanel").classList.add("hidden");
+  $("loginBox").classList.remove("hidden");
+
+  clearMessage("loginMessage");
+  clearMessage("adminMessage");
+
+  window.scrollTo(0,0);
+}
+
+/* DASHBOARD ARTIKEL */
+async function loadAdminPosts(){
+  $("adminList").textContent = "Memuat artikel...";
+
+  const data = await apiRequest("/api/admin/posts",{method:"GET"},true);
+  adminPosts = Array.isArray(data.posts) ? data.posts : [];
+
+  renderAdmin();
+}
+
+function renderAdmin(){
+  if(!adminPosts.length){
+    $("adminList").innerHTML =
+      '<div class="empty">Belum ada artikel. Silakan buat artikel pertama.</div>';
+    return;
+  }
+
+  $("adminList").innerHTML = adminPosts.map(p=>`
+    <div class="admin-row">
+      <span>
+        <b>${esc(p.title)}</b><br>
+        <small>${esc(p.category)} · ${esc(formatDate(p.created_at))}</small><br>
+        <small>${Number(p.published)===1 ? "Terbit" : "Draft"}</small>
+      </span>
+      <span class="admin-actions">
+        <button class="tiny" onclick="editPost('${esc(p.id)}')">Edit</button>
+        <button class="tiny" onclick="deletePost('${esc(p.id)}')">Hapus</button>
+      </span>
+    </div>
+  `).join("");
+}
+
+function resetForm(){
+  $("postForm").reset();
+  $("postId").value = "";
+  $("saveButton").textContent = "Simpan artikel";
+  clearMessage("adminMessage");
+}
+
+function editPost(id){
+  const p = adminPosts.find(x=>x.id===id);
+  if(!p) return;
+
+  $("postId").value = p.id;
+  $("title").value = p.title || "";
+  $("category").value = p.category || "";
+  $("excerpt").value = p.excerpt || "";
+  $("content").value = p.content || "";
+  $("coverImage").value = p.cover_image || "";
+  $("published").checked = Number(p.published)===1;
+
+  $("saveButton").textContent = "Perbarui artikel";
+
+  $("postForm").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("postForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+
+  const button = $("saveButton");
+  const id = $("postId").value;
+
+  const post = {
+    title:$("title").value.trim(),
+    category:$("category").value.trim(),
+    excerpt:$("excerpt").value.trim(),
+    content:$("content").value.trim(),
+    cover_image:$("coverImage").value.trim(),
+    published:$("published").checked
+  };
+
+  if(!post.title || !post.category || !post.excerpt || !post.content){
+    showMessage("adminMessage","Lengkapi semua kolom wajib.","error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+  clearMessage("adminMessage");
+
+  try{
+    if(id){
+      await apiRequest("/api/admin/posts/"+encodeURIComponent(id),{
+        method:"PUT",
+        body:JSON.stringify(post)
+      },true);
+
+      showMessage("adminMessage","Artikel berhasil diperbarui.","success");
+    }else{
+      await apiRequest("/api/admin/posts",{
+        method:"POST",
+        body:JSON.stringify(post)
+      },true);
+
+      showMessage("adminMessage","Artikel berhasil disimpan ke database D1.","success");
+    }
+
+    resetForm();
+    await loadAdminPosts();
+    await loadPublicPosts();
+
+  }catch(error){
+    showMessage("adminMessage",error.message,"error");
+  }finally{
+    button.disabled = false;
+    button.textContent = id ? "Perbarui artikel" : "Simpan artikel";
+  }
+});
+
+async function deletePost(id){
+  const p = adminPosts.find(x=>x.id===id);
+  if(!p) return;
+
+  if(!confirm('Yakin ingin menghapus artikel "'+p.title+'"?')) return;
+
+  try{
+    await apiRequest("/api/admin/posts/"+encodeURIComponent(id),{
+      method:"DELETE"
+    },true);
+
+    showMessage("adminMessage","Artikel berhasil dihapus.","success");
+    await loadAdminPosts();
+    await loadPublicPosts();
+
+  }catch(error){
+    showMessage("adminMessage",error.message,"error");
+  }
+}
+
+/* INISIALISASI */
+$("year").textContent = new Date().getFullYear();
+
+loadPublicPosts();
 </script>
 </body>
 </html>
