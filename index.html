@@ -691,6 +691,13 @@ function goHome(){
 
   window.scrollTo(0,0);
 }
+function toggleMenu(){
+  $("navLinks").classList.toggle("open");
+}
+
+function closeMenu(){
+  $("navLinks").classList.remove("open");
+}
 /* ARTIKEL PUBLIK */
 async function loadPublicPosts(){
   $("posts").innerHTML = '<div class="empty">Memuat artikel dari database...</div>';
