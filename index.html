@@ -1332,8 +1332,19 @@ $("contactForm")?.addEventListener("submit", function(event) {
 /* INISIALISASI */
 $("year").textContent = new Date().getFullYear();
 
-loadPublicPosts();
-loadPopularPosts();
+async function initializeBlog() {
+  await loadPublicPosts();
+  await loadPopularPosts();
+
+  const match = window.location.pathname.match(/^\/artikel\/(.+)$/);
+
+  if (match) {
+    const slug = decodeURIComponent(match[1]);
+    await openPost(slug);
+  }
+}
+
+initializeBlog();
   
 </script>
 </body>
