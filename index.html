@@ -195,6 +195,63 @@ button{cursor:pointer}
 .admin-top{align-items:flex-start;flex-direction:column}
 .admin-row{align-items:flex-start;flex-direction:column}
 }
+/* ARTIKEL TERKAIT */
+.related-posts{
+  margin-top:48px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+
+.related-posts h3{
+  font-family:Georgia,serif;
+  font-size:25px;
+  margin-bottom:20px;
+}
+
+.related-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.related-card{
+  border:1px solid var(--line);
+  background:var(--paper);
+  overflow:hidden;
+}
+
+.related-card img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+}
+
+.related-card-body{
+  padding:15px;
+}
+
+.related-card small{
+  color:var(--muted);
+  font-size:10px;
+}
+
+.related-card h4{
+  font-family:Georgia,serif;
+  font-size:17px;
+  margin:8px 0;
+}
+
+.related-card a{
+  color:var(--ink);
+  text-decoration:none;
+}
+
+@media(max-width:650px){
+  .related-grid{
+    grid-template-columns:1fr;
+  }
+}
 </style>
 </head>
 
