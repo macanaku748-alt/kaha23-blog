@@ -738,6 +738,42 @@ async function openPost(slug){
     hideViews();
     $("articleView").classList.remove("hidden");
 
+    const relatedPosts = posts
+      .filter(item =>
+        item.slug !== p.slug &&
+        item.category === p.category
+      )
+      .slice(0, 3);
+
+    const relatedHTML = relatedPosts.length
+      ? `
+        <section class="related-posts">
+          <h3>Artikel Terkait</h3>
+          <div class="related-grid">
+            ${relatedPosts.map(item => `
+              <article class="related-card">
+                ${item.cover_image
+                  ? `<img src="${esc(item.cover_image)}"
+                      alt="${esc(item.title)}"
+                      loading="lazy">`
+                  : ''}
+                <div class="related-card-body">
+                  <small>${esc(item.category)}</small>
+                  <h4>
+                    <a href="#"
+                      onclick="openPost('${esc(item.slug)}');return false">
+                      ${esc(item.title)}
+                    </a>
+                  </h4>
+                  <small>${esc(formatDate(item.created_at))}</small>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `
+      : "";
+
     $("articleContent").innerHTML = `
       <div class="meta">${esc(p.category)} · ${esc(formatDate(p.created_at))}</div>
       <h1>${esc(p.title)}</h1>
@@ -746,6 +782,7 @@ async function openPost(slug){
         ? '<img class="article-image" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'">'
         : ''}
       <div class="article-content">${esc(p.content)}</div>
+      ${relatedHTML}
     `;
 
     window.scrollTo(0,0);
