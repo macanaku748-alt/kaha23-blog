@@ -1,8 +1,13 @@
 {
   "name": "kaha23-blog",
+  "main": "worker.js",
   "compatibility_date": "2026-12-04",
   "assets": {
     "directory": ".",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/sitemap.xml"
+    ]
   }
 }
