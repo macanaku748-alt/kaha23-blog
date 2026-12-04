@@ -565,23 +565,32 @@ function setCategory(category){
   renderPosts();
 }
 
+
 function renderPosts(){
   renderFilters();
 
-  const q = ($("search")?.value || "").toLowerCase();
+  const q = ($("search")?.value || "").trim().toLowerCase();
 
-  const list = posts.filter(p=>
-    (activeCategory==="Semua" || p.category===activeCategory) &&
-    (String(p.title)+" "+String(p.category)+" "+String(p.excerpt))
+  const list = posts.filter(p =>
+    (activeCategory === "Semua" || p.category === activeCategory) &&
+    (String(p.title) + " " + String(p.category) + " " + String(p.excerpt))
       .toLowerCase().includes(q)
   );
 
-  $("posts").innerHTML = list.length
-    ? list.map(p=>`
+  const totalPages = Math.max(1, Math.ceil(list.length / POSTS_PER_PAGE));
+
+  if(currentPage > totalPages) currentPage = totalPages;
+  if(currentPage < 1) currentPage = 1;
+
+  const start = (currentPage - 1) * POSTS_PER_PAGE;
+  const visiblePosts = list.slice(start, start + POSTS_PER_PAGE);
+
+  $("posts").innerHTML = visiblePosts.length
+    ? visiblePosts.map(p => `
       <article class="post">
         <div class="post-cover">
           ${p.cover_image
-            ? '<img src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'" loading="lazy" onerror="this.remove()">'
+            ? '<img src="' + esc(p.cover_image) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.remove()">'
             : '<span>K.</span>'}
           <small>KAHA23 JOURNAL</small>
         </div>
@@ -589,11 +598,79 @@ function renderPosts(){
           <div class="meta">${esc(p.category)} · ${esc(formatDate(p.created_at))}</div>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.excerpt)}</p>
-          <a class="read" href="#" onclick="openPost('${esc(p.slug)}');return false">BACA SELENGKAPNYA →</a>
+          <a class="read" href="#" onclick="openPost('${esc(p.slug)}');return false">
+            BACA SELENGKAPNYA →
+          </a>
         </div>
       </article>
     `).join("")
     : '<div class="empty">Belum ada artikel yang cocok. Silakan kembali lagi nanti.</div>';
+
+  renderPagination(list.length, totalPages);
+}
+
+function renderPagination(totalPosts, totalPages){
+  const container = $("pagination");
+
+  if(totalPosts <= POSTS_PER_PAGE){
+    container.innerHTML = "";
+    return;
+  }
+
+  let html = `
+    <div class="pagination">
+      <button onclick="changePage(${currentPage - 1})"
+        ${currentPage === 1 ? "disabled" : ""}>
+        ← Sebelumnya
+      </button>
+  `;
+
+  for(let i = 1; i <= totalPages; i++){
+    html += `
+      <button
+        class="${i === currentPage ? "active" : ""}"
+        onclick="changePage(${i})">
+        ${i}
+      </button>
+    `;
+  }
+
+  html += `
+      <button onclick="changePage(${currentPage + 1})"
+        ${currentPage === totalPages ? "disabled" : ""}>
+        Berikutnya →
+      </button>
+    </div>
+    <div class="pagination-info">
+      Menampilkan ${Math.min((currentPage - 1) * POSTS_PER_PAGE + 1, totalPosts)}
+      –${Math.min(currentPage * POSTS_PER_PAGE, totalPosts)}
+      dari ${totalPosts} artikel
+    </div>
+  `;
+
+  container.innerHTML = html;
+}
+
+function changePage(page){
+  const q = ($("search")?.value || "").trim().toLowerCase();
+
+  const list = posts.filter(p =>
+    (activeCategory === "Semua" || p.category === activeCategory) &&
+    (String(p.title) + " " + String(p.category) + " " + String(p.excerpt))
+      .toLowerCase().includes(q)
+  );
+
+  const totalPages = Math.max(1, Math.ceil(list.length / POSTS_PER_PAGE));
+
+  if(page < 1 || page > totalPages) return;
+
+  currentPage = page;
+  renderPosts();
+
+  $("artikel").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
 }
 
 async function openPost(slug){
