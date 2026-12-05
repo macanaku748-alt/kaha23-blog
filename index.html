@@ -307,6 +307,42 @@ button{cursor:pointer}
     grid-template-columns:1fr;
   }
 }
+  .comments-section{
+  margin-top:45px;
+  padding-top:30px;
+  border-top:1px solid var(--line);
+}
+
+.comments-section h3{
+  font:24px var(--serif);
+  margin:25px 0 18px;
+}
+
+.comment-item{
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.comment-author{
+  font-weight:bold;
+  color:var(--ink);
+}
+
+.comment-date{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.comment-item p{
+  font:16px/1.7 var(--serif);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.comments-section textarea{
+  min-height:110px;
+}
 </style>
 </head>
 
@@ -949,7 +985,32 @@ seoDescription.content = (
         ? '<img class="article-image" src="'+esc(p.cover_image)+'" alt="'+esc(p.title)+'">'
         : ''}
       <div class="article-content">${esc(p.content)}</div>
-      ${relatedHTML}
+
+<section class="comments-section" id="commentsSection">
+  <h3>Komentar</h3>
+  <div id="commentsList">
+    <p>Memuat komentar...</p>
+  </div>
+
+  <h3>Tinggalkan Komentar</h3>
+  <form id="commentForm">
+    <div class="field">
+      <label for="commentName">Nama</label>
+      <input id="commentName" maxlength="60" required>
+    </div>
+
+    <div class="field">
+      <label for="commentContent">Komentar</label>
+      <textarea id="commentContent" maxlength="1000"
+        required placeholder="Tuliskan komentar Anda..."></textarea>
+    </div>
+
+    <button class="btn" type="submit">Kirim Komentar</button>
+    <div id="commentMessage" aria-live="polite"></div>
+  </form>
+</section>
+
+${relatedHTML}
     `;
 
     window.scrollTo(0,0);
