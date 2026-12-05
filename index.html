@@ -911,7 +911,35 @@ function changePage(page){
     block: "start"
   });
 }
+async function loadComments(slug) {
+  const list = $("commentsList");
+  if (!list) return;
 
+  list.textContent = "Memuat komentar...";
+
+  try {
+    const data = await apiRequest(
+      "/api/posts/" + encodeURIComponent(slug) + "/comments"
+    );
+
+    const comments = Array.isArray(data.comments)
+      ? data.comments
+      : [];
+
+    list.innerHTML = comments.length
+      ? comments.map(c => `
+          <article class="comment-item">
+            <div class="comment-author">${esc(c.name)}</div>
+            <div class="comment-date">${esc(c.created_at)}</div>
+            <p>${esc(c.content)}</p>
+          </article>
+        `).join("")
+      : "<p>Belum ada komentar. Jadilah yang pertama berkomentar.</p>";
+
+  } catch (error) {
+    list.textContent = "Komentar belum dapat dimuat.";
+  }
+}
 async function openPost(slug){
   try{
     const data = await apiRequest("/api/posts/" + encodeURIComponent(slug));
