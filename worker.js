@@ -73,28 +73,62 @@ export default {
                   .slice(0, 160)
               );
 
-              const canonical =
-                SITE_URL + "/artikel/" +
-                encodeURIComponent(post.slug);
+              
+const canonical =
+  SITE_URL + "/artikel/" +
+  encodeURIComponent(post.slug);
 
-              html = html.replace(
-                /<title>[\s\S]*?<\/title>/i,
-                `<title>${title}</title>`
-              );
+const schemaDescription = String(
+  post.excerpt ||
+  post.content ||
+  post.title
+)
+  .replace(/<[^>]*>/g, " ")
+  .replace(/\s+/g, " ")
+  .trim()
+  .slice(0, 160);
 
-              html = html.replace(
-                /<meta\s+name=["']description["'][^>]*>/i,
-                ""
-              );
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.title,
+  "description": schemaDescription,
+  "url": canonical,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": canonical
+  },
+  "author": {
+    "@type": "Person",
+    "name": "KAHA23"
+  },
+  "inLanguage": "id-ID",
+  ...(post.created_at
+    ? { "datePublished": post.created_at }
+    : {}),
+  ...(post.updated_at
+    ? { "dateModified": post.updated_at }
+    : {}),
+  ...(post.cover_image
+    ? { "image": post.cover_image }
+    : {})
+};
 
-              const seoTags = `
-                <meta name="description" content="${description}">
-                <link rel="canonical" href="${escapeHtml(canonical)}">
-                <meta property="og:type" content="article">
-                <meta property="og:title" content="${title}">
-                <meta property="og:description" content="${description}">
-                <meta property="og:url" content="${escapeHtml(canonical)}">
-              `;
+const schemaScript = `
+<script type="application/ld+json">
+${JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+</script>
+`;
+
+const seoTags = `
+  <meta name="description" content="${description}">
+  <link rel="canonical" href="${escapeHtml(canonical)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${description}">
+  <meta property="og:url" content="${escapeHtml(canonical)}">
+  ${schemaScript}
+`;
 
               html = html.replace(
                 /<\/head>/i,
