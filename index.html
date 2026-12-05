@@ -590,6 +590,21 @@ Terbitkan artikel agar terlihat oleh pengunjung
 </form>
 
 <hr class="admin-divider">
+  <h3 style="margin-top:35px">Moderasi Komentar</h3>
+
+<div style="margin-bottom:15px">
+  <button class="btn" type="button" onclick="loadAdminComments('pending')">
+    Komentar Menunggu
+  </button>
+
+  <button class="btn" type="button" onclick="loadAdminComments('approved')">
+    Komentar Disetujui
+  </button>
+</div>
+
+<div id="adminComments">
+  <p>Belum memuat komentar.</p>
+</div>
 <h3 style="font:25px var(--serif)">Daftar artikel</h3>
 <div id="adminMessage" aria-live="polite"></div>
 <div class="admin-list" id="adminList">Memuat artikel...</div>
