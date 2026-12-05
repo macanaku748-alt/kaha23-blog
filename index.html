@@ -945,7 +945,11 @@ async function loadComments(slug) {
       ? comments.map(c => `
           <article class="comment-item">
             <div class="comment-author">${esc(c.name)}</div>
-            <div class="comment-date">${esc(c.created_at)}</div>
+            <div class="comment-date">${new Date(c.created_at.replace(" ", "T") + "Z").toLocaleString("id-ID", {
+  timeZone: "Asia/Jakarta",
+  dateStyle: "long",
+  timeStyle: "short"
+})} WIB</div>
             <p>${esc(c.content)}</p>
           </article>
         `).join("")
