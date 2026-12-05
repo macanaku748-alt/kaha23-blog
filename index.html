@@ -995,6 +995,41 @@ async function loadComments(slug) {
     container.textContent = "Gagal memuat komentar: " + error.message;
   }
 }
+  async function approveComment(id) {
+  if (!confirm("Setujui komentar ini?")) return;
+
+  try {
+    await apiRequest(
+      "/api/admin/comments/" + encodeURIComponent(id) + "/approve",
+      { method: "PUT" },
+      true
+    );
+
+    alert("Komentar berhasil disetujui.");
+    loadAdminComments("pending");
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+async function deleteComment(id) {
+  if (!confirm("Yakin ingin menghapus komentar ini?")) return;
+
+  try {
+    await apiRequest(
+      "/api/admin/comments/" + encodeURIComponent(id),
+      { method: "DELETE" },
+      true
+    );
+
+    alert("Komentar berhasil dihapus.");
+    loadAdminComments("pending");
+
+  } catch (error) {
+    alert(error.message);
+  }
+}
 async function openPost(slug){
   try{
     const data = await apiRequest("/api/posts/" + encodeURIComponent(slug));
