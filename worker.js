@@ -13,10 +13,110 @@ function escapeXml(value) {
     .replace(/'/g, "&apos;");
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // SEO UNTUK HALAMAN ARTIKEL
+    if (
+      url.pathname.startsWith("/artikel/") &&
+      request.method === "GET"
+    ) {
+      try {
+        const slug = decodeURIComponent(
+          url.pathname.slice("/artikel/".length)
+        );
+
+        if (!slug || slug.includes("/")) {
+          return env.ASSETS.fetch(request);
+        }
+
+        const response = await fetch(
+          API_URL + "/" + encodeURIComponent(slug)
+        );
+
+        if (response.ok) {
+          const data = await response.json();
+
+          if (data.success && data.post) {
+            const post = data.post;
+
+            const pageResponse = await env.ASSETS.fetch(
+              new Request(new URL("/", request.url), request)
+            );
+
+            if (pageResponse.ok) {
+              let html = await pageResponse.text();
+
+              const title = escapeHtml(
+                post.title + " | KAHA23"
+              );
+
+              const description = escapeHtml(
+                String(
+                  post.excerpt ||
+                  post.content ||
+                  post.title
+                )
+                  .replace(/<[^>]*>/g, " ")
+                  .replace(/\s+/g, " ")
+                  .trim()
+                  .slice(0, 160)
+              );
+
+              const canonical =
+                SITE_URL + "/artikel/" +
+                encodeURIComponent(post.slug);
+
+              html = html.replace(
+                /<title>[\s\S]*?<\/title>/i,
+                `<title>${title}</title>`
+              );
+
+              html = html.replace(
+                /<meta\s+name=["']description["'][^>]*>/i,
+                ""
+              );
+
+              const seoTags = `
+                <meta name="description" content="${description}">
+                <link rel="canonical" href="${escapeHtml(canonical)}">
+                <meta property="og:type" content="article">
+                <meta property="og:title" content="${title}">
+                <meta property="og:description" content="${description}">
+                <meta property="og:url" content="${escapeHtml(canonical)}">
+              `;
+
+              html = html.replace(
+                /<\/head>/i,
+                seoTags + "\n</head>"
+              );
+
+              return new Response(html, {
+                status: 200,
+                headers: {
+                  "Content-Type": "text/html; charset=utf-8",
+                  "Cache-Control": "public, max-age=60"
+                }
+              });
+            }
+          }
+        }
+      } catch (error) {
+        console.error("Article SEO error:", error);
+      }
+    }
+
+    // SITEMAP XML
     if (
       url.pathname === "/sitemap.xml" &&
       request.method === "GET"
