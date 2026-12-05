@@ -955,6 +955,46 @@ async function loadComments(slug) {
     list.textContent = "Komentar belum dapat dimuat.";
   }
 }
+  async function loadAdminComments(status = "pending") {
+  const container = $("adminComments");
+  container.textContent = "Memuat komentar...";
+
+  try {
+    const data = await apiRequest(
+      "/api/admin/comments?status=" + status,
+      { method: "GET" },
+      true
+    );
+
+    const comments = data.comments || [];
+
+    if (!comments.length) {
+      container.textContent = "Belum ada komentar.";
+      return;
+    }
+
+    container.innerHTML = comments.map(c => `
+      <div class="admin-row">
+        <strong>${esc(c.name)}</strong>
+        <p>${esc(c.content)}</p>
+        <small>Artikel: ${esc(c.post_title || "")}</small>
+        <div class="admin-actions">
+          ${Number(c.approved) === 0 ? `
+            <button class="btn" onclick="approveComment('${esc(c.id)}')">
+              Setujui
+            </button>
+          ` : ""}
+          <button class="btn" onclick="deleteComment('${esc(c.id)}')">
+            Hapus
+          </button>
+        </div>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    container.textContent = "Gagal memuat komentar: " + error.message;
+  }
+}
 async function openPost(slug){
   try{
     const data = await apiRequest("/api/posts/" + encodeURIComponent(slug));
