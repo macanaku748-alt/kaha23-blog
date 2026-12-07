@@ -438,7 +438,7 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <form id="contactForm" action="https://formsubmit.co/sambalbawang2026@gmail.com" method="POST">
+  <form id="contactForm">
     <div class="field">
       <label for="contactName">Nama</label>
       <input id="contactName" name="name" type="text" maxlength="100" autocomplete="name" required>
@@ -1536,8 +1536,54 @@ async function deletePost(id){
   }
 }
 
-/* FORMULIR HUBUNGI KAMI
-   Menggunakan pengiriman HTML POST langsung agar tidak bergantung pada fetch/CORS. */
+/* FORMULIR HUBUNGI KAMI - API CLOUDFLARE WORKER */
+$("contactForm")?.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const status = $("contactStatus");
+  const button = $("contactSubmit");
+  const payload = {
+    name: $("contactName").value.trim(),
+    email: $("contactEmail").value.trim(),
+    subject: $("contactSubject").value.trim(),
+    message: $("contactMessage").value.trim(),
+    _honey: form.querySelector('[name="_honey"]')?.value || ""
+  };
+
+  if (!payload.name || !payload.email || !payload.subject || !payload.message) {
+    status.textContent = "Mohon lengkapi semua kolom terlebih dahulu.";
+    status.className = "message error";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Mengirim pesan...";
+  status.className = "message";
+  status.textContent = "Pesan sedang dikirim. Mohon tunggu.";
+
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+
+    if (!response.ok || result.success !== true) {
+      throw new Error(result.message || "Pesan belum berhasil dikirim. Silakan coba lagi.");
+    }
+
+    form.reset();
+    status.textContent = "Terima kasih! Pesan berhasil dikirim.";
+    status.className = "message success";
+  } catch (error) {
+    status.textContent = error.message || "Terjadi kendala saat mengirim pesan. Silakan coba lagi.";
+    status.className = "message error";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Kirim Pesan";
+  }
+});
 
 /* INISIALISASI */
 $("year").textContent = new Date().getFullYear();
