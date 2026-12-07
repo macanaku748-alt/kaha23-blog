@@ -438,7 +438,7 @@ button{cursor:pointer}
     </div>
   </div>
 
-  <form id="contactForm">
+  <form id="contactForm" action="https://formsubmit.co/sambalbawang2026@gmail.com" method="POST">
     <div class="field">
       <label for="contactName">Nama</label>
       <input id="contactName" name="name" type="text" maxlength="100" autocomplete="name" required>
@@ -459,6 +459,8 @@ button{cursor:pointer}
       <textarea id="contactMessage" name="message" rows="6" maxlength="5000" required></textarea>
     </div>
 
+    <input type="hidden" name="_subject" value="[KAHA23] Pesan dari formulir Hubungi Kami">
+    <input type="hidden" name="_template" value="table">
     <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div id="contactStatus" class="message hidden" role="status" aria-live="polite"></div>
     <button class="btn" id="contactSubmit" type="submit">Kirim Pesan</button>
@@ -1534,62 +1536,8 @@ async function deletePost(id){
   }
 }
 
-/* FORMULIR HUBUNGI KAMI - KIRIM LANGSUNG */
-$("contactForm")?.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const status = $("contactStatus");
-  const button = $("contactSubmit");
-  const name = $("contactName").value.trim();
-  const email = $("contactEmail").value.trim();
-  const subject = $("contactSubject").value.trim();
-  const message = $("contactMessage").value.trim();
-
-  if (!name || !email || !subject || !message) {
-    status.textContent = "Mohon lengkapi semua kolom terlebih dahulu.";
-    status.className = "message error";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Mengirim pesan...";
-  status.className = "message";
-  status.textContent = "Pesan sedang dikirim. Mohon tunggu.";
-
-  try {
-    const response = await fetch("https://formsubmit.co/ajax/sambalbawang2026@gmail.com", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        subject,
-        message,
-        _subject: "[KAHA23] " + subject,
-        _template: "table",
-        _honey: ""
-      })
-    });
-    const result = await response.json();
-
-    if (result.success === true || result.success === "true") {
-      form.reset();
-      status.textContent = "Terima kasih! Pesan berhasil dikirim. Kami akan membacanya melalui email.";
-      status.className = "message success";
-    } else {
-      throw new Error(result.message || "Pesan belum berhasil dikirim. Silakan coba lagi.");
-    }
-  } catch (error) {
-    status.textContent = error.message || "Terjadi kendala saat mengirim pesan. Periksa koneksi internet lalu coba lagi.";
-    status.className = "message error";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Kirim Pesan";
-  }
-});
+/* FORMULIR HUBUNGI KAMI
+   Menggunakan pengiriman HTML POST langsung agar tidak bergantung pada fetch/CORS. */
 
 /* INISIALISASI */
 $("year").textContent = new Date().getFullYear();
