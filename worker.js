@@ -26,6 +26,71 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // FORMULIR KONTAK: kirim email melalui Resend, tanpa layanan FormSubmit.
+    if (url.pathname === "/api/contact" && request.method === "POST") {
+      try {
+        const contentType = request.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          return Response.json({ success: false, message: "Format permintaan tidak valid." }, { status: 415 });
+        }
+
+        const body = await request.json();
+        if (body._honey) {
+          return Response.json({ success: true });
+        }
+
+        const name = String(body.name || "").trim().slice(0, 100);
+        const email = String(body.email || "").trim().slice(0, 150);
+        const subject = String(body.subject || "").trim().slice(0, 150);
+        const message = String(body.message || "").trim().slice(0, 5000);
+
+        if (!name || !email || !subject || !message ||
+            !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+          return Response.json({ success: false, message: "Mohon periksa kembali semua kolom formulir." }, { status: 400 });
+        }
+
+        if (!env.RESEND_API_KEY || !env.CONTACT_FROM_EMAIL) {
+          return Response.json({ success: false, message: "Layanan email belum selesai dikonfigurasi oleh pemilik blog." }, { status: 503 });
+        }
+
+        const emailText = [
+          "Pesan baru dari formulir Hubungi Kami KAHA23",
+          "",
+          "Nama: " + name,
+          "Email pengirim: " + email,
+          "Subjek: " + subject,
+          "",
+          "Pesan:",
+          message
+        ].join("\\n");
+
+        const mailResponse = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + env.RESEND_API_KEY,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            from: env.CONTACT_FROM_EMAIL,
+            to: ["sambalbawang2026@gmail.com"],
+            reply_to: email,
+            subject: "[KAHA23] " + subject,
+            text: emailText
+          })
+        });
+
+        if (!mailResponse.ok) {
+          console.error("Resend delivery failed:", mailResponse.status);
+          return Response.json({ success: false, message: "Email belum berhasil dikirim. Silakan coba beberapa saat lagi." }, { status: 502 });
+        }
+
+        return Response.json({ success: true, message: "Pesan berhasil dikirim." });
+      } catch (error) {
+        console.error("Contact form error:", error);
+        return Response.json({ success: false, message: "Terjadi kesalahan saat memproses pesan." }, { status: 500 });
+      }
+    }
+
     // SEO UNTUK HALAMAN ARTIKEL
     if (
       url.pathname.startsWith("/artikel/") &&
